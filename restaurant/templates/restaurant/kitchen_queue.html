@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Queue</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      body { background-color: #f4f6f9; }
+      .table-card { border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden; border: none; }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-danger mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">⬅ Back to Home</a>
+            <span class="navbar-text text-white fw-bold">🍳 Live Kitchen Queue</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card table-card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="py-3 px-4">Table</th>
+                                <th class="py-3 px-4">Dish</th>
+                                <th class="py-3 px-4">Qty</th>
+                                <th class="py-3 px-4">Current Status</th>
+                                <th class="py-3 px-4 text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in pending_items %}
+                            <tr>
+                                <td class="px-4 fw-bold fs-5">{{ item.order.table_number }}</td>
+                                <td class="px-4 fw-bold text-primary">{{ item.menu_item.name }}</td>
+                                <td class="px-4 fs-5">{{ item.quantity }}</td>
+                                <td class="px-4">
+                                    <span class="badge rounded-pill {% if item.status == 'PENDING' %}bg-warning text-dark{% elif item.status == 'PREPARING' %}bg-info text-dark{% else %}bg-success{% endif %} fs-6">
+                                        {{ item.status }}
+                                    </span>
+                                </td>
+                                <td class="px-4 text-end">
+                                    <form method="POST" class="d-flex justify-content-end gap-2">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="item_id" value="{{ item.id }}">
+                                        <select name="status" class="form-select form-select-sm w-auto">
+                                            <option value="PREPARING" {% if item.status == 'PREPARING' %}selected{% endif %}>Preparing</option>
+                                            <option value="READY" {% if item.status == 'READY' %}selected{% endif %}>Ready</option>
+                                            <option value="SERVED" {% if item.status == 'SERVED' %}selected{% endif %}>Served</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-danger shadow-sm">Update</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <h4>🎉 No pending orders in the queue!</h4>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

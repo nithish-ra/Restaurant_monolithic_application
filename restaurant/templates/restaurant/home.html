@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Management System</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f6f9; }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+            color: white;
+            padding: 60px 20px;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .module-card {
+            border: none;
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+        }
+
+        .icon-display {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-body {
+            padding: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <div class="hero-section">
+        <h1 class="display-4 fw-bold">Restaurant Monolith</h1>
+        <p class="lead">Select a module to manage operations</p>
+    </div>
+
+    <!-- Main Navigation Grid -->
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+            
+            <!-- Waiter Card -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card module-card">
+                    <div class="card-body">
+                        <div class="icon-display">🍽️</div>
+                        <h4 class="card-title">Waiter</h4>
+                        <p class="text-muted small">Submit table orders to the kitchen.</p>
+                        <a href="{% url 'waiter_dashboard' %}" class="btn btn-primary w-100 rounded-pill">Open Dashboard</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kitchen Card -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card module-card">
+                    <div class="card-body">
+                        <div class="icon-display">🍳</div>
+                        <h4 class="card-title">Kitchen</h4>
+                        <p class="text-muted small">Manage the live order queue.</p>
+                        <a href="{% url 'kitchen_queue' %}" class="btn btn-danger w-100 rounded-pill">View Queue</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cashier Card -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card module-card">
+                    <div class="card-body">
+                        <div class="icon-display">💰</div>
+                        <h4 class="card-title">Cashier</h4>
+                        <p class="text-muted small">Process bills and collect tips.</p>
+                        <a href="{% url 'billing_dashboard' %}" class="btn btn-success w-100 rounded-pill">Process Bills</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manager Card -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card module-card">
+                    <div class="card-body">
+                        <div class="icon-display">📊</div>
+                        <h4 class="card-title">Manager</h4>
+                        <p class="text-muted small">View daily sales and revenue.</p>
+                        <a href="{% url 'daily_sales_report' %}" class="btn btn-dark w-100 rounded-pill">View Reports</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Admin Link -->
+        <div class="text-center mt-5 mb-5">
+            <a href="/admin/" class="btn btn-outline-secondary rounded-pill px-4">⚙️ System Admin Access</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (Optional, for interactive components like dropdowns) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
